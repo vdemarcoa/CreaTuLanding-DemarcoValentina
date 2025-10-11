@@ -1,20 +1,19 @@
-import React from 'react';
+import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
-const NavBar = () => {
+const Navbar = () => {
+    const { cartItems } = useContext(CartContext);
+    const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+
 return (
     <nav>
-        <div>
-            <h2>Mi Tienda</h2>
-        </div>
-        <div>
-            <a>#Inicio</a>,
-            <a>#Productos</a>,
-            <a>#Contacto</a>,
-        </div>
-            <CartWidget />
+        <Link to="/">Inicio</Link>
+        <Link to="/category/ropa">Ropa</Link>
+        <Link to="/category/tecnologia">Tecnología</Link>
+        <Link to="/cart">Carrito ({totalItems})</Link>
     </nav>
 );
 };
 
-export default NavBar;
-
+export default Navbar;

@@ -1,12 +1,12 @@
-# dependencies
-/node_modules
+# Ignorar la carpeta de dependencias
+node_modules/
 
-# dotenv environment variables file
+# Ignorar archivo de variables de entorno
 .env
 
-# production
+# Ignorar carpeta de producción
 /dist
 
-# misc
+# Ignorar archivos temporales y de sistema
 .DS_Store
 *.log
